@@ -3,132 +3,305 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clip2Careers AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>Clip2Careers | Creative + AI Studio</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 24px 16px;
-  font-family: Arial, sans-serif;
-  background: #10131c;
-  color: white;
+*{box-sizing:border-box}
+body{
+ margin:0;padding:22px 16px 50px;
+ font-family:Arial,sans-serif;
+ background:#10131c;color:#fff;
 }
-.container {
-  max-width: 600px;
-  margin: auto;
+.container{max-width:650px;margin:auto}
+header{padding:12px 0 25px}
+.logo{color:#829cff;font-size:13px;font-weight:bold;letter-spacing:2px}
+h1{font-size:32px;color:#829cff;margin:12px 0}
+h2{font-size:23px;margin:0 0 10px}
+p{color:#b8c0d4;line-height:1.6}
+.tabs{display:flex;gap:9px;margin:20px 0}
+.tab{
+ flex:1;padding:14px 8px;border:1px solid #414b61;
+ border-radius:10px;background:#1c2230;color:#fff;
+ font-weight:bold;font-size:14px;
 }
-h1 { color: #7c9cff; }
-p { color: #b8c0d4; line-height: 1.5; }
-label {
-  display: block;
-  margin-top: 17px;
-  margin-bottom: 7px;
-  font-weight: bold;
+.tab.active{background:#587cff;border-color:#587cff}
+.panel{
+ background:#171e2c;border:1px solid #303b52;
+ border-radius:15px;padding:18px;margin-bottom:18px;
 }
-input, select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #414b61;
-  border-radius: 9px;
-  background: #1c2230;
-  color: white;
-  font-size: 16px;
+label{display:block;margin:16px 0 7px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #414b61;
+ border-radius:9px;background:#1c2230;color:#fff;
+ font-size:16px;
 }
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  border: 0;
-  border-radius: 9px;
-  background: #587cff;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
+textarea{min-height:90px;resize:vertical}
+button{cursor:pointer}
+.primary,.secondary{
+ width:100%;padding:15px;margin-top:17px;
+ border:0;border-radius:9px;font-size:16px;font-weight:bold;
 }
-#result {
-  display: none;
-  margin-top: 24px;
-  padding: 17px;
-  background: #1c2230;
-  border-radius: 10px;
-  white-space: pre-wrap;
-  line-height: 1.6;
+.primary{background:#587cff;color:white}
+.secondary{background:#29364f;color:white;border:1px solid #52617e}
+.card{
+ padding:16px;margin-top:13px;
+ border:1px solid #414b61;border-radius:12px;
+ background:#1c2230;
 }
+.price{font-size:25px;font-weight:bold;color:#91aaff}
+.small{font-size:13px;color:#aab5cc}
+.result{
+ display:none;margin-top:20px;padding:16px;
+ background:#1c2230;border-radius:10px;
+ border:1px solid #414b61;
+ white-space:pre-wrap;line-height:1.65;
+ overflow-wrap:anywhere;
+}
+.notice{
+ padding:12px;background:#252b40;border-radius:9px;
+ color:#c6d2ef;font-size:13px;line-height:1.5;
+}
+footer{text-align:center;color:#8490a8;font-size:12px;padding:25px 0}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>Clip2Careers AI Studio</h1>
-<p>Create promotional scripts for your business in seconds.</p>
 
-<label>Business name</label>
-<input id="business" placeholder="Example: Elite Auto Detailing">
+<header>
+ <div class="logo">VICECITYVISUALS PRESENTS</div>
+ <h1>Clip2Careers</h1>
+ <p>Your creative business partner. Promotional content, marketing tools and AI-assisted workflows in one place.</p>
+</header>
 
-<label>Service or product</label>
-<input id="service" placeholder="Example: Interior detailing">
+<div class="tabs">
+ <button class="tab active" id="agencyTab" onclick="showTab('agency')">Creative Agency</button>
+ <button class="tab" id="studioTab" onclick="showTab('studio')">AI Studio</button>
+</div>
 
-<label>Target customer</label>
-<input id="audience" placeholder="Example: Luxury car owners">
+<section id="agency">
+ <div class="panel">
+  <h2>Let's grow your business.</h2>
+  <p>We help small businesses create promotional content that attracts attention and makes their services easier to discover.</p>
 
-<label>Video length</label>
-<select id="length">
-<option>15 seconds</option>
-<option>30 seconds</option>
-<option>60 seconds</option>
-</select>
+  <div class="card">
+   <h3>Starter Scripts</h3>
+   <div class="price">$15</div>
+   <p>Three promotional scripts for your business.</p>
+  </div>
 
-<label>Marketing style</label>
-<select id="style">
-<option>Professional</option>
-<option>Luxury</option>
-<option>Funny</option>
-<option>Energetic</option>
-<option>Minimalist</option>
-</select>
+  <div class="card">
+   <h3>Social Media Pack</h3>
+   <div class="price">$10</div>
+   <p>Five captions and hashtag suggestions.</p>
+  </div>
 
-<button onclick="generate()">Generate my script</button>
+  <div class="card">
+   <h3>Video Concept Pack</h3>
+   <div class="price">$20</div>
+   <p>Three short-form video concepts with hooks.</p>
+  </div>
 
-<div id="result"></div>
+  <div class="card">
+   <h3>Complete Starter Bundle</h3>
+   <div class="price">$35</div>
+   <p>Three scripts, five captions and three video concepts.</p>
+  </div>
+
+  <p class="small">Introductory proposed prices. Final scope and payment arrangements are confirmed before work begins.</p>
+ </div>
+
+ <div class="panel">
+  <h2>Request a project</h2>
+  <p>Tell us what your business needs. Prepare a request that you can send to our team.</p>
+
+  <label>Your name</label>
+  <input id="clientName" placeholder="Your name">
+
+  <label>Business name</label>
+  <input id="clientBusiness" placeholder="Your business">
+
+  <label>What do you need?</label>
+  <select id="package">
+   <option>Starter Scripts - $15</option>
+   <option>Social Media Pack - $10</option>
+   <option>Video Concept Pack - $20</option>
+   <option>Complete Starter Bundle - $35</option>
+  </select>
+
+  <label>Tell us about your project</label>
+  <textarea id="projectDetails" placeholder="What service do you offer? Who are your customers? What do you want to promote?"></textarea>
+
+  <button class="primary" onclick="makeRequest()">Prepare my project request</button>
+  <div id="requestResult" class="result"></div>
+  <button class="secondary" id="copyRequest" style="display:none" onclick="copyText('requestResult')">Copy project request</button>
+ </div>
+</section>
+
+<section id="studio" style="display:none">
+ <div class="panel">
+  <h2>Your AI-assisted marketing studio.</h2>
+  <p>Create promotional scripts and social content using our starter generator.</p>
+
+  <div class="notice">Starter version: Uses built-in templates. Live AI integration is coming in a future upgrade.</div>
+
+  <label>Business name</label>
+  <input id="business" placeholder="Example: Elite Auto Detailing">
+
+  <label>Service or product</label>
+  <input id="service" placeholder="Example: Interior detailing">
+
+  <label>Target customer</label>
+  <input id="audience" placeholder="Example: Luxury car owners">
+
+  <label>Video length</label>
+  <select id="length">
+   <option value="15">15 seconds</option>
+   <option value="30" selected>30 seconds</option>
+   <option value="60">60 seconds</option>
+  </select>
+
+  <label>Marketing style</label>
+  <select id="style">
+   <option>Professional</option>
+   <option>Luxury</option>
+   <option>Funny</option>
+   <option>Energetic</option>
+   <option>Minimalist</option>
+  </select>
+
+  <button class="primary" onclick="generate()">Generate my content</button>
+  <div id="result" class="result"></div>
+  <button class="secondary" id="copyScript" style="display:none" onclick="copyText('result')">Copy my content</button>
+ </div>
+</section>
+
+<footer>
+ Clip2Careers by ViceCityVisuals<br>
+ Creative solutions. Accessible technology. New opportunities.
+</footer>
 </div>
 
 <script>
-function generate() {
-  const business = document.getElementById("business").value.trim();
-  const service = document.getElementById("service").value.trim();
-  const audience = document.getElementById("audience").value.trim();
-  const length = document.getElementById("length").value;
-  const style = document.getElementById("style").value;
+function showTab(tab){
+ document.getElementById('agency').style.display=tab==='agency'?'block':'none';
+ document.getElementById('studio').style.display=tab==='studio'?'block':'none';
+ document.getElementById('agencyTab').classList.toggle('active',tab==='agency');
+ document.getElementById('studioTab').classList.toggle('active',tab==='studio');
+}
 
-  if (!business || !service || !audience) {
-    alert("Please complete all three text fields.");
-    return;
-  }
+function makeRequest(){
+ const name=document.getElementById('clientName').value.trim();
+ const business=document.getElementById('clientBusiness').value.trim();
+ const pack=document.getElementById('package').value;
+ const details=document.getElementById('projectDetails').value.trim();
 
-  const result = `BUSINESS: ${business}
+ if(!name||!business||!details){
+  alert('Please complete all project request fields.');
+  return;
+ }
+
+ const request=`CLIP2CAREERS PROJECT REQUEST
+
+Name: ${name}
+Business: ${business}
+Selected package: ${pack}
+
+Project details:
+${details}
+
+Please contact me to discuss the project and confirm the scope and payment arrangements.`;
+
+ document.getElementById('requestResult').textContent=request;
+ document.getElementById('requestResult').style.display='block';
+ document.getElementById('copyRequest').style.display='block';
+}
+
+function generate(){
+ const business=document.getElementById('business').value.trim();
+ const service=document.getElementById('service').value.trim();
+ const audience=document.getElementById('audience').value.trim();
+ const length=Number(document.getElementById('length').value);
+ const style=document.getElementById('style').value;
+
+ if(!business||!service||!audience){
+  alert('Please complete all three text fields.');
+  return;
+ }
+
+ const hooks={
+  Luxury:`Your vehicle deserves more than ordinary care.`,
+  Professional:`Looking for reliable ${service.toLowerCase()}?`,
+  Funny:`Your vehicle called. It says it needs some attention.`,
+  Energetic:`Ready to give your vehicle a fresh new look?`,
+  Minimalist:`Quality care. Attention to detail.`
+ };
+
+ const openings={
+  Luxury:`At ${business}, we believe every detail matters.`,
+  Professional:`${business} is here to help you with ${service.toLowerCase()}.`,
+  Funny:`Life is too short to drive around without giving your vehicle some love.`,
+  Energetic:`It's time to give your vehicle the attention it deserves!`,
+  Minimalist:`Simple, thoughtful ${service.toLowerCase()} from ${business}.`
+ };
+
+ const middle=`Our ${service.toLowerCase()} is designed with ${audience.toLowerCase()} in mind.`;
+
+ const endings={
+  Luxury:`Experience a more thoughtful approach to vehicle care.`,
+  Professional:`Get in touch to learn more about our services.`,
+  Funny:`Give your vehicle a reason to show off again.`,
+  Energetic:`Let's get your vehicle looking its best!`,
+  Minimalist:`Discover the difference in the details.`
+ };
+
+ let script=`${openings[style]} ${middle} ${endings[style]}`;
+ const targetWords={15:35,30:65,60:125}[length];
+ const extra=`Ask us about available options and find the service that fits your needs.`;
+ while(script.split(/\s+/).length<targetWords){
+  script+=' '+extra;
+ }
+
+ const caption=`Give your vehicle the attention it deserves. ${business} is here to help with ${service.toLowerCase()}.
+
+Contact us to learn more.
+
+#SmallBusiness #${business.replace(/[^a-zA-Z0-9]/g,'')} #${style.replace(/\s/g,'')}`;
+
+ const output=`BUSINESS: ${business}
 
 STYLE: ${style}
-VIDEO LENGTH: ${length}
+VIDEO LENGTH: ${length} seconds
 
 VIDEO HOOK:
-Looking for a better ${service.toLowerCase()} experience?
+${hooks[style]}
 
 PROMOTIONAL SCRIPT:
-At ${business}, we believe every customer deserves quality.
-Our ${service.toLowerCase()} service is designed with ${audience.toLowerCase()} in mind.
-
-See the difference for yourself!
+${script}
 
 CALL TO ACTION:
 Contact ${business} today to learn more.
 
 SOCIAL MEDIA CAPTION:
-Ready for quality service? ${business} is here to help!
+${caption}
 
-#SmallBusiness #QualityService #${business.replace(/[^a-zA-Z0-9]/g,"")}`;
+NOTE:
+Review all business details and service claims before publishing.`;
 
-  document.getElementById("result").style.display = "block";
-  document.getElementById("result").textContent = result;
+ const result=document.getElementById('result');
+ result.textContent=output;
+ result.style.display='block';
+ document.getElementById('copyScript').style.display='block';
+}
+
+async function copyText(id){
+ const value=document.getElementById(id).textContent;
+ try{
+  await navigator.clipboard.writeText(value);
+  alert('Copied successfully!');
+ }catch(error){
+  alert('Please select and copy the text manually.');
+ }
 }
 </script>
 </body>
