@@ -5,302 +5,330 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10131c">
-<title>Clip2Careers | Creative + AI Studio</title>
+<title>Clip2Careers | Creative Studio</title>
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;padding:22px 16px 50px;
  font-family:Arial,sans-serif;
- background:#10131c;color:#fff;
+ background:#10131c;color:white;
 }
 .container{max-width:650px;margin:auto}
-header{padding:12px 0 25px}
+header{padding:12px 0 24px}
 .logo{color:#829cff;font-size:13px;font-weight:bold;letter-spacing:2px}
 h1{font-size:32px;color:#829cff;margin:12px 0}
-h2{font-size:23px;margin:0 0 10px}
+h2{font-size:22px}
 p{color:#b8c0d4;line-height:1.6}
-.tabs{display:flex;gap:9px;margin:20px 0}
-.tab{
- flex:1;padding:14px 8px;border:1px solid #414b61;
- border-radius:10px;background:#1c2230;color:#fff;
- font-weight:bold;font-size:14px;
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tabs button{
+ flex:1;min-width:95px;margin:0;padding:13px 8px;
+ font-size:13px;background:#202a3d;
 }
-.tab.active{background:#587cff;border-color:#587cff}
+.tabs button.active{background:#587cff}
 .panel{
- background:#171e2c;border:1px solid #303b52;
- border-radius:15px;padding:18px;margin-bottom:18px;
+ background:#192131;border:1px solid #35415a;
+ border-radius:14px;padding:18px;margin-top:14px;
 }
 label{display:block;margin:16px 0 7px;font-weight:bold}
 input,select,textarea{
- width:100%;padding:13px;border:1px solid #414b61;
- border-radius:9px;background:#1c2230;color:#fff;
- font-size:16px;
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #414b61;background:#101722;
+ color:white;font-size:16px;
 }
-textarea{min-height:90px;resize:vertical}
-button{cursor:pointer}
-.primary,.secondary{
- width:100%;padding:15px;margin-top:17px;
- border:0;border-radius:9px;font-size:16px;font-weight:bold;
+textarea{min-height:95px;resize:vertical}
+button{
+ border:0;border-radius:9px;padding:15px;
+ background:#587cff;color:white;
+ font-size:16px;font-weight:bold;cursor:pointer;
 }
-.primary{background:#587cff;color:white}
-.secondary{background:#29364f;color:white;border:1px solid #52617e}
-.card{
- padding:16px;margin-top:13px;
+.mainbtn{width:100%;margin-top:22px}
+.secondary{
+ background:#303c53;width:100%;margin-top:10px;
+}
+.output{
+ display:none;background:#101722;
  border:1px solid #414b61;border-radius:12px;
- background:#1c2230;
-}
-.price{font-size:25px;font-weight:bold;color:#91aaff}
-.small{font-size:13px;color:#aab5cc}
-.result{
- display:none;margin-top:20px;padding:16px;
- background:#1c2230;border-radius:10px;
- border:1px solid #414b61;
- white-space:pre-wrap;line-height:1.65;
+ padding:16px;margin-top:20px;
+ white-space:pre-wrap;line-height:1.7;
  overflow-wrap:anywhere;
 }
-.notice{
- padding:12px;background:#252b40;border-radius:9px;
- color:#c6d2ef;font-size:13px;line-height:1.5;
-}
-footer{text-align:center;color:#8490a8;font-size:12px;padding:25px 0}
+.small{font-size:12px;color:#8995ad}
+footer{text-align:center;color:#78849b;margin-top:35px;font-size:12px}
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <header>
  <div class="logo">VICECITYVISUALS PRESENTS</div>
  <h1>Clip2Careers</h1>
- <p>Your creative business partner. Promotional content, marketing tools and AI-assisted workflows in one place.</p>
+ <p>Your creative, business and career launchpad.
+ Turn ideas into opportunities.</p>
 </header>
 
 <div class="tabs">
- <button class="tab active" id="agencyTab" onclick="showTab('agency')">Creative Agency</button>
- <button class="tab" id="studioTab" onclick="showTab('studio')">AI Studio</button>
+ <button class="active" onclick="showTab('creator',this)">Creator</button>
+ <button onclick="showTab('business',this)">Business</button>
+ <button onclick="showTab('career',this)">Career</button>
 </div>
 
-<section id="agency">
- <div class="panel">
-  <h2>Let's grow your business.</h2>
-  <p>We help small businesses create promotional content that attracts attention and makes their services easier to discover.</p>
+<section id="creator" class="panel">
+ <h2>🎬 Creator Studio</h2>
+ <p>Build content ideas and promotional packages for your next video.</p>
 
-  <div class="card">
-   <h3>Starter Scripts</h3>
-   <div class="price">$15</div>
-   <p>Three promotional scripts for your business.</p>
-  </div>
+ <label>What is your content about?</label>
+ <input id="topic" placeholder="Example: Dirt bikes, cars, gaming">
 
-  <div class="card">
-   <h3>Social Media Pack</h3>
-   <div class="price">$10</div>
-   <p>Five captions and hashtag suggestions.</p>
-  </div>
+ <label>Platform</label>
+ <select id="platform">
+ <option>TikTok</option>
+ <option>Instagram Reels</option>
+ <option>YouTube Shorts</option>
+ </select>
 
-  <div class="card">
-   <h3>Video Concept Pack</h3>
-   <div class="price">$20</div>
-   <p>Three short-form video concepts with hooks.</p>
-  </div>
+ <label>Content style</label>
+ <select id="creatorStyle">
+ <option>Viral / Attention Grabbing</option>
+ <option>Funny</option>
+ <option>Professional</option>
+ <option>Educational</option>
+ <option>Storytelling</option>
+ </select>
 
-  <div class="card">
-   <h3>Complete Starter Bundle</h3>
-   <div class="price">$35</div>
-   <p>Three scripts, five captions and three video concepts.</p>
-  </div>
-
-  <p class="small">Introductory proposed prices. Final scope and payment arrangements are confirmed before work begins.</p>
- </div>
-
- <div class="panel">
-  <h2>Request a project</h2>
-  <p>Tell us what your business needs. Prepare a request that you can send to our team.</p>
-
-  <label>Your name</label>
-  <input id="clientName" placeholder="Your name">
-
-  <label>Business name</label>
-  <input id="clientBusiness" placeholder="Your business">
-
-  <label>What do you need?</label>
-  <select id="package">
-   <option>Starter Scripts - $15</option>
-   <option>Social Media Pack - $10</option>
-   <option>Video Concept Pack - $20</option>
-   <option>Complete Starter Bundle - $35</option>
-  </select>
-
-  <label>Tell us about your project</label>
-  <textarea id="projectDetails" placeholder="What service do you offer? Who are your customers? What do you want to promote?"></textarea>
-
-  <button class="primary" onclick="makeRequest()">Prepare my project request</button>
-  <div id="requestResult" class="result"></div>
-  <button class="secondary" id="copyRequest" style="display:none" onclick="copyText('requestResult')">Copy project request</button>
- </div>
+ <button class="mainbtn" onclick="makeCreator()">Generate creator package</button>
+ <div class="output" id="creatorResult"></div>
+ <button class="secondary" id="creatorCopy" style="display:none" onclick="copyResult('creatorResult')">Copy package</button>
 </section>
 
-<section id="studio" style="display:none">
- <div class="panel">
-  <h2>Your AI-assisted marketing studio.</h2>
-  <p>Create promotional scripts and social content using our starter generator.</p>
+<section id="business" class="panel" style="display:none">
+ <h2>💼 Business Studio</h2>
+ <p>Create promotional material to help businesses attract customers.</p>
 
-  <div class="notice">Starter version: Uses built-in templates. Live AI integration is coming in a future upgrade.</div>
+ <label>Business name</label>
+ <input id="bizName" placeholder="Example: ViceCity Auto Detailing">
 
-  <label>Business name</label>
-  <input id="business" placeholder="Example: Elite Auto Detailing">
+ <label>Service or product</label>
+ <input id="bizService" placeholder="Example: Luxury car detailing">
 
-  <label>Service or product</label>
-  <input id="service" placeholder="Example: Interior detailing">
+ <label>Target customer</label>
+ <input id="bizAudience" placeholder="Example: Luxury vehicle owners">
 
-  <label>Target customer</label>
-  <input id="audience" placeholder="Example: Luxury car owners">
+ <label>Marketing style</label>
+ <select id="bizStyle">
+ <option>Luxury</option>
+ <option>Professional</option>
+ <option>Funny</option>
+ <option>Energetic</option>
+ <option>Minimalist</option>
+ </select>
 
-  <label>Video length</label>
-  <select id="length">
-   <option value="15">15 seconds</option>
-   <option value="30" selected>30 seconds</option>
-   <option value="60">60 seconds</option>
-  </select>
+ <label>Video duration</label>
+ <select id="bizLength">
+ <option>15 seconds</option>
+ <option>30 seconds</option>
+ <option>60 seconds</option>
+ </select>
 
-  <label>Marketing style</label>
-  <select id="style">
-   <option>Professional</option>
-   <option>Luxury</option>
-   <option>Funny</option>
-   <option>Energetic</option>
-   <option>Minimalist</option>
-  </select>
+ <button class="mainbtn" onclick="makeBusiness()">Generate business package</button>
+ <div class="output" id="businessResult"></div>
+ <button class="secondary" id="businessCopy" style="display:none" onclick="copyResult('businessResult')">Copy package</button>
+</section>
 
-  <button class="primary" onclick="generate()">Generate my content</button>
-  <div id="result" class="result"></div>
-  <button class="secondary" id="copyScript" style="display:none" onclick="copyText('result')">Copy my content</button>
- </div>
+<section id="career" class="panel" style="display:none">
+ <h2>🚀 Career Launchpad</h2>
+ <p>Create a starting point for your next job opportunity.</p>
+
+ <label>Your name</label>
+ <input id="person" placeholder="Your name">
+
+ <label>Job you want</label>
+ <input id="job" placeholder="Example: Customer service">
+
+ <label>Your skills</label>
+ <textarea id="skills" placeholder="Example: Communication, teamwork, driving, organization"></textarea>
+
+ <label>Experience</label>
+ <textarea id="experience" placeholder="Describe any previous work, volunteering or projects"></textarea>
+
+ <button class="mainbtn" onclick="makeCareer()">Build my career package</button>
+ <div class="output" id="careerResult"></div>
+ <button class="secondary" id="careerCopy" style="display:none" onclick="copyResult('careerResult')">Copy package</button>
 </section>
 
 <footer>
- Clip2Careers by ViceCityVisuals<br>
- Creative solutions. Accessible technology. New opportunities.
+ Clip2Careers © 2026 · Built by ViceCityVisuals
+ <p>Helping creators, businesses and job seekers move forward.</p>
 </footer>
 </div>
 
 <script>
-function showTab(tab){
- document.getElementById('agency').style.display=tab==='agency'?'block':'none';
- document.getElementById('studio').style.display=tab==='studio'?'block':'none';
- document.getElementById('agencyTab').classList.toggle('active',tab==='agency');
- document.getElementById('studioTab').classList.toggle('active',tab==='studio');
+function showTab(id,button){
+ document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+ document.getElementById(id).style.display='block';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
 }
 
-function makeRequest(){
- const name=document.getElementById('clientName').value.trim();
- const business=document.getElementById('clientBusiness').value.trim();
- const pack=document.getElementById('package').value;
- const details=document.getElementById('projectDetails').value.trim();
-
- if(!name||!business||!details){
-  alert('Please complete all project request fields.');
-  return;
- }
-
- const request=`CLIP2CAREERS PROJECT REQUEST
-
-Name: ${name}
-Business: ${business}
-Selected package: ${pack}
-
-Project details:
-${details}
-
-Please contact me to discuss the project and confirm the scope and payment arrangements.`;
-
- document.getElementById('requestResult').textContent=request;
- document.getElementById('requestResult').style.display='block';
- document.getElementById('copyRequest').style.display='block';
+function showResult(id,copyId,text){
+ const box=document.getElementById(id);
+ box.textContent=text;
+ box.style.display='block';
+ document.getElementById(copyId).style.display='block';
 }
 
-function generate(){
- const business=document.getElementById('business').value.trim();
- const service=document.getElementById('service').value.trim();
- const audience=document.getElementById('audience').value.trim();
- const length=Number(document.getElementById('length').value);
- const style=document.getElementById('style').value;
+function makeCreator(){
+ const topic=document.getElementById('topic').value.trim();
+ const platform=document.getElementById('platform').value;
+ const style=document.getElementById('creatorStyle').value;
+ if(!topic){alert('Enter your content topic first.');return;}
 
- if(!business||!service||!audience){
-  alert('Please complete all three text fields.');
-  return;
- }
+ const result=`CREATOR CONTENT PACKAGE
 
- const hooks={
-  Luxury:`Your vehicle deserves more than ordinary care.`,
-  Professional:`Looking for reliable ${service.toLowerCase()}?`,
-  Funny:`Your vehicle called. It says it needs some attention.`,
-  Energetic:`Ready to give your vehicle a fresh new look?`,
-  Minimalist:`Quality care. Attention to detail.`
- };
-
- const openings={
-  Luxury:`At ${business}, we believe every detail matters.`,
-  Professional:`${business} is here to help you with ${service.toLowerCase()}.`,
-  Funny:`Life is too short to drive around without giving your vehicle some love.`,
-  Energetic:`It's time to give your vehicle the attention it deserves!`,
-  Minimalist:`Simple, thoughtful ${service.toLowerCase()} from ${business}.`
- };
-
- const middle=`Our ${service.toLowerCase()} is designed with ${audience.toLowerCase()} in mind.`;
-
- const endings={
-  Luxury:`Experience a more thoughtful approach to vehicle care.`,
-  Professional:`Get in touch to learn more about our services.`,
-  Funny:`Give your vehicle a reason to show off again.`,
-  Energetic:`Let's get your vehicle looking its best!`,
-  Minimalist:`Discover the difference in the details.`
- };
-
- let script=`${openings[style]} ${middle} ${endings[style]}`;
- const targetWords={15:35,30:65,60:125}[length];
- const extra=`Ask us about available options and find the service that fits your needs.`;
- while(script.split(/\s+/).length<targetWords){
-  script+=' '+extra;
- }
-
- const caption=`Give your vehicle the attention it deserves. ${business} is here to help with ${service.toLowerCase()}.
-
-Contact us to learn more.
-
-#SmallBusiness #${business.replace(/[^a-zA-Z0-9]/g,'')} #${style.replace(/\s/g,'')}`;
-
- const output=`BUSINESS: ${business}
-
+TOPIC: ${topic}
+PLATFORM: ${platform}
 STYLE: ${style}
-VIDEO LENGTH: ${length} seconds
 
 VIDEO HOOK:
-${hooks[style]}
+"Stop scrolling! If you're interested in ${topic}, you need to see this."
 
-PROMOTIONAL SCRIPT:
-${script}
+VIDEO IDEA:
+Create a short, attention-grabbing video about ${topic}.
+Start with your most interesting visual, then show the
+main moment or information. Finish with a reason to follow.
+
+VIDEO CAPTION:
+"There's always something new to discover with ${topic}.
+Follow along for more!"
 
 CALL TO ACTION:
-Contact ${business} today to learn more.
+Follow, share and comment with your thoughts.
 
-SOCIAL MEDIA CAPTION:
-${caption}
+HASHTAGS:
+#${topic.replace(/[^a-zA-Z0-9]/g,'')} #ContentCreator #${platform.replace(/\s/g,'')}
+
+EDITING SUGGESTION:
+Use quick cuts, readable captions and a strong opening shot.
 
 NOTE:
-Review all business details and service claims before publishing.`;
+Customize the script to match your actual footage.`;
 
- const result=document.getElementById('result');
- result.textContent=output;
- result.style.display='block';
- document.getElementById('copyScript').style.display='block';
+ showResult('creatorResult','creatorCopy',result);
 }
 
-async function copyText(id){
- const value=document.getElementById(id).textContent;
+function makeBusiness(){
+ const name=document.getElementById('bizName').value.trim();
+ const service=document.getElementById('bizService').value.trim();
+ const audience=document.getElementById('bizAudience').value.trim();
+ const style=document.getElementById('bizStyle').value;
+ const length=document.getElementById('bizLength').value;
+
+ if(!name||!service||!audience){
+  alert('Complete all three business fields.');
+  return;
+ }
+
+ const result=`BUSINESS MARKETING PACKAGE
+
+BUSINESS: ${name}
+SERVICE: ${service}
+AUDIENCE: ${audience}
+STYLE: ${style}
+VIDEO LENGTH: ${length}
+
+VIDEO HOOK:
+"Looking for a better ${service.toLowerCase()} experience?"
+
+PROMOTIONAL SCRIPT:
+"Welcome to ${name}!
+
+We believe ${audience.toLowerCase()} deserve a service
+that puts quality and customer satisfaction first.
+
+Discover our ${service.toLowerCase()} service and
+see what makes the experience different.
+
+Get in touch with us today!"
+
+CALL TO ACTION:
+Contact ${name} today to learn more.
+
+SOCIAL MEDIA CAPTION:
+"Ready to experience quality? ${name} is here to help!
+
+#SmallBusiness #${name.replace(/[^a-zA-Z0-9]/g,'')} #QualityService
+
+CUSTOMER OUTREACH:
+"Hi! We came across your business and wanted to introduce
+our creative marketing services. We help businesses create
+promotional videos, captions and social media content.
+Would you be interested in seeing a sample?"
+
+NOTE:
+Verify all service claims and business details before publishing.`;
+
+ showResult('businessResult','businessCopy',result);
+}
+
+function makeCareer(){
+ const person=document.getElementById('person').value.trim();
+ const job=document.getElementById('job').value.trim();
+ const skills=document.getElementById('skills').value.trim();
+ const experience=document.getElementById('experience').value.trim();
+
+ if(!person||!job||!skills){
+  alert('Enter your name, desired job and skills.');
+  return;
+ }
+
+ const result=`CAREER STARTER PACKAGE
+
+CANDIDATE: ${person}
+TARGET POSITION: ${job}
+
+PROFESSIONAL INTRODUCTION:
+"My name is ${person}, and I am interested in pursuing
+a ${job} opportunity.
+
+My skills include ${skills}.
+${experience ? 'My background includes: '+experience : 'I am motivated to learn, develop my skills and contribute to a team.'}
+
+I am dependable, motivated and ready to take the next step
+in my career."
+
+APPLICATION MESSAGE:
+"Hello,
+
+I am reaching out to express my interest in your
+${job} position. I would appreciate the opportunity
+to discuss how my skills and experience could
+contribute to your team.
+
+Thank you for your consideration.
+
+${person}"
+
+INTERVIEW PREPARATION:
+1. Explain why you want this position.
+2. Describe your strongest relevant skills.
+3. Give a real example of solving a problem.
+4. Prepare questions for the employer.
+
+NEXT STEP:
+Customize this introduction for each application.
+Never include experience or qualifications you do not have.`;
+
+ showResult('careerResult','careerCopy',result);
+}
+
+async function copyResult(id){
+ const text=document.getElementById(id).textContent;
  try{
-  await navigator.clipboard.writeText(value);
+  await navigator.clipboard.writeText(text);
   alert('Copied successfully!');
- }catch(error){
-  alert('Please select and copy the text manually.');
+ }catch(e){
+  alert('Select and copy the generated text manually.');
  }
 }
 </script>
