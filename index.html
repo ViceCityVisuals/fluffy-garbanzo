@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clip2Careers AI Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: Arial, sans-serif;
+  background: #10131c;
+  color: white;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+h1 { color: #7c9cff; }
+p { color: #b8c0d4; line-height: 1.5; }
+label {
+  display: block;
+  margin-top: 17px;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #414b61;
+  border-radius: 9px;
+  background: #1c2230;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 9px;
+  background: #587cff;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+#result {
+  display: none;
+  margin-top: 24px;
+  padding: 17px;
+  background: #1c2230;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Clip2Careers AI Studio</h1>
+<p>Create promotional scripts for your business in seconds.</p>
+
+<label>Business name</label>
+<input id="business" placeholder="Example: Elite Auto Detailing">
+
+<label>Service or product</label>
+<input id="service" placeholder="Example: Interior detailing">
+
+<label>Target customer</label>
+<input id="audience" placeholder="Example: Luxury car owners">
+
+<label>Video length</label>
+<select id="length">
+<option>15 seconds</option>
+<option>30 seconds</option>
+<option>60 seconds</option>
+</select>
+
+<label>Marketing style</label>
+<select id="style">
+<option>Professional</option>
+<option>Luxury</option>
+<option>Funny</option>
+<option>Energetic</option>
+<option>Minimalist</option>
+</select>
+
+<button onclick="generate()">Generate my script</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generate() {
+  const business = document.getElementById("business").value.trim();
+  const service = document.getElementById("service").value.trim();
+  const audience = document.getElementById("audience").value.trim();
+  const length = document.getElementById("length").value;
+  const style = document.getElementById("style").value;
+
+  if (!business || !service || !audience) {
+    alert("Please complete all three text fields.");
+    return;
+  }
+
+  const result = `BUSINESS: ${business}
+
+STYLE: ${style}
+VIDEO LENGTH: ${length}
+
+VIDEO HOOK:
+Looking for a better ${service.toLowerCase()} experience?
+
+PROMOTIONAL SCRIPT:
+At ${business}, we believe every customer deserves quality.
+Our ${service.toLowerCase()} service is designed with ${audience.toLowerCase()} in mind.
+
+See the difference for yourself!
+
+CALL TO ACTION:
+Contact ${business} today to learn more.
+
+SOCIAL MEDIA CAPTION:
+Ready for quality service? ${business} is here to help!
+
+#SmallBusiness #QualityService #${business.replace(/[^a-zA-Z0-9]/g,"")}`;
+
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").textContent = result;
+}
+</script>
+</body>
+</html>
